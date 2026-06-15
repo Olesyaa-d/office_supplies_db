@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Отчет по остаткам товаров на складе</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Товар</th>
+        <th>Категория</th>
+        <th>Ед. изм.</th>
+        <th>Остаток</th>
+        <th>Мин. остаток</th>
+        <th>Цена</th>
+        <th>Стоимость остатка</th>
+    </tr>
+
+    {% for product in products %}
+    <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.category_name }}</td>
+        <td>{{ product.unit }}</td>
+        <td>{{ product.quantity }}</td>
+        <td>{{ product.min_quantity }}</td>
+        <td>{{ product.price }}</td>
+        <td>{{ product.total_value }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

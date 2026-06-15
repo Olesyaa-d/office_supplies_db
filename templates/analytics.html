@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>SQL-аналитика</h2>
+
+<h3>Товары с низким остатком</h3>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Товар</th>
+        <th>Категория</th>
+        <th>Остаток</th>
+        <th>Минимальный остаток</th>
+    </tr>
+
+    {% for item in low_stock %}
+    <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.category_name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.min_quantity }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Количество товаров по категориям</h3>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Категория</th>
+        <th>Количество товаров</th>
+    </tr>
+
+    {% for item in products_by_category %}
+    <tr>
+        <td>{{ item.category_name }}</td>
+        <td>{{ item.product_count }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Выдача товаров по отделам</h3>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Отдел</th>
+        <th>Всего выдано</th>
+    </tr>
+
+    {% for item in issued_by_department %}
+    <tr>
+        <td>{{ item.department_name }}</td>
+        <td>{{ item.total_issued }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Стоимость остатков на складе</h3>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Товар</th>
+        <th>Количество</th>
+        <th>Цена</th>
+        <th>Стоимость остатка</th>
+    </tr>
+
+    {% for item in stock_value %}
+    <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.price }}</td>
+        <td>{{ item.total_value }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

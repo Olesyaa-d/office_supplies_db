@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Редактирование товара</h2>
+
+<form method="post">
+    <p>
+        <label>Название товара:</label><br>
+        <input type="text" name="name" value="{{ product.name }}" required>
+    </p>
+
+    <p>
+        <label>Категория:</label><br>
+        <select name="category_id" required>
+            {% for category in categories %}
+                <option value="{{ category.category_id }}"
+                    {% if category.category_id == product.category_id %}selected{% endif %}>
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </p>
+
+    <p>
+        <label>Единица измерения:</label><br>
+        <input type="text" name="unit" value="{{ product.unit }}" required>
+    </p>
+
+    <p>
+        <label>Количество:</label><br>
+        <input type="number" name="quantity" value="{{ product.quantity }}" min="0" required>
+    </p>
+
+    <p>
+        <label>Минимальный остаток:</label><br>
+        <input type="number" name="min_quantity" value="{{ product.min_quantity }}" min="0" required>
+    </p>
+
+    <p>
+        <label>Цена:</label><br>
+        <input type="number" name="price" value="{{ product.price }}" min="0" step="0.01" required>
+    </p>
+
+    <button type="submit">Сохранить изменения</button>
+</form>
+{% endblock %}

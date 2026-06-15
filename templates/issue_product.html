@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Выдача товара сотруднику</h2>
+
+<form method="post">
+    <p>
+        <label>Товар:</label><br>
+        <select name="product_id" required>
+            {% for product in products %}
+                <option value="{{ product.product_id }}">
+                    {{ product.name }} — остаток: {{ product.quantity }}
+                </option>
+            {% endfor %}
+        </select>
+    </p>
+
+    <p>
+        <label>Сотрудник:</label><br>
+        <select name="employee_id" required>
+            {% for employee in employees %}
+                <option value="{{ employee.employee_id }}">
+                    {{ employee.full_name }}
+                </option>
+            {% endfor %}
+        </select>
+    </p>
+
+    <p>
+        <label>Дата выдачи:</label><br>
+        <input type="date" name="issue_date" required>
+    </p>
+
+    <p>
+        <label>Количество:</label><br>
+        <input type="number" name="quantity" min="1" required>
+    </p>
+
+    <p>
+        <label>Назначение выдачи:</label><br>
+        <textarea name="purpose"></textarea>
+    </p>
+
+    <button type="submit">Выдать товар</button>
+</form>
+{% endblock %}

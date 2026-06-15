@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Поиск и фильтрация товаров</h2>
+
+<form method="get">
+    <p>
+        <label>Название товара:</label><br>
+        <input type="text" name="query" value="{{ query }}">
+    </p>
+
+    <p>
+        <label>Категория:</label><br>
+        <select name="category_id">
+            <option value="">Все категории</option>
+
+            {% for category in categories %}
+                <option value="{{ category.category_id }}"
+                    {% if selected_category == category.category_id|string %}selected{% endif %}>
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </p>
+
+    <button type="submit">Найти</button>
+</form>
+
+<hr>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Название</th>
+        <th>Категория</th>
+        <th>Ед. изм.</th>
+        <th>Количество</th>
+        <th>Мин. остаток</th>
+        <th>Цена</th>
+    </tr>
+
+    {% for product in products %}
+    <tr>
+        <td>{{ product.product_id }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.category_name }}</td>
+        <td>{{ product.unit }}</td>
+        <td>{{ product.quantity }}</td>
+        <td>{{ product.min_quantity }}</td>
+        <td>{{ product.price }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

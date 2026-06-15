@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Резервное копирование</h2>
+
+<p style="text-align: center;">
+    Резервная копия базы данных успешно создана.
+</p>
+
+<p style="text-align: center;">
+    Имя файла: <strong>{{ backup_name }}</strong>
+</p>
+
+<p style="text-align: center;">
+    Файл сохранен в папке <strong>backups</strong>.
+</p>
+
+<div style="text-align: center;">
+    <a href="{{ url_for('index') }}">Вернуться на главную</a>
+</div>
+{% endblock %}

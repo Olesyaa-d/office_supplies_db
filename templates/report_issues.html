@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Отчет по выдаче товаров сотрудникам</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Отдел</th>
+        <th>Сотрудник</th>
+        <th>Товар</th>
+        <th>Дата выдачи</th>
+        <th>Количество</th>
+        <th>Назначение</th>
+    </tr>
+
+    {% for issue in issues %}
+    <tr>
+        <td>{{ issue.department_name }}</td>
+        <td>{{ issue.full_name }}</td>
+        <td>{{ issue.product_name }}</td>
+        <td>{{ issue.issue_date }}</td>
+        <td>{{ issue.quantity }}</td>
+        <td>{{ issue.purpose }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
